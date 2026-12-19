@@ -214,7 +214,7 @@ metadata:
   name: scout
 spec:
   kind: fabric              # the default; azalea for a bot without a client
-  minecraftVersion: "26.3"
+  minecraftVersion: "26.4"
   server:
     host: mc-agents-mcp-server-bots.game.svc
     port: 8765
@@ -228,8 +228,8 @@ to outlive a session, since leave-server gives back only the bots join-server as
 ```console
 $ kubectl get minecraftbots
 NAME       KIND         MC       PHASE     LINK      POD        AGE
-scout      fabric       26.3     Running   Linked    scout      4m
-looker     fabric       26.3     Starting  Waiting   looker     20s
+scout      fabric       26.4     Running   Linked    scout      4m
+looker     fabric       26.4     Starting  Waiting   looker     20s
 ```
 
 `PHASE` is about the pod. `LINK` is about the bot: the pod's readiness probe goes green only once
@@ -286,7 +286,7 @@ A pool exists because "scale the bots" is the request, and one CR per bot makes 
 $ kubectl scale minecraftbotpool/scouts --replicas=8
 $ kubectl get minecraftbotpools
 NAME     DESIRED   CURRENT   LINKED   KIND         MC       AGE
-scouts   8         8         6        fabric       26.3     11m
+scouts   8         8         6        fabric       26.4     11m
 ```
 
 Bots are named by ordinal (`scouts-0`…`scouts-7`) rather than with a random suffix, because agents
@@ -319,7 +319,7 @@ redistribute. An initContainer pulls it from the Mojang version manifest into a 
 ```yaml
 spec:
   assets:
-    claimName: mc-assets-26-3     # unset falls back to an emptyDir
+    claimName: mc-assets-26-4     # unset falls back to an emptyDir
     prefilled: true               # a Job already filled it; skip the initContainer
     readOnly: true
 ```
@@ -487,6 +487,19 @@ A release also states what it was verified against: `mcpServer.tag`, `bots.fabri
 its row to [`docs/compatibility.md`](docs/compatibility.md).
 
 ## Upgrading
+
+### from 0.27
+
+0.28 moves fabric bots to Minecraft 26.4 and again leaves azalea on 26.1.2, since azalea still has
+no release past it. bot-fabric 0.84.0 is built for 26.4 alone, so **a fabric `MinecraftBot` that
+still says `minecraftVersion: "26.3"` asks for `bot-fabric:0.84.0-mc26.3`, which does not exist**,
+and its pod sits in `ImagePullBackOff`. Set it to `"26.4"` in every fabric `MinecraftBot`, in a
+fabric pool's template, and in the claim names of asset PVCs filled for 26.3, which need filling
+again. An azalea bot needs no edit.
+
+Fabric bots now need a 26.4 server; azalea bots still join a 26.1.2 one. Bots `join-server` starts
+without a version are given the one their kind is built for by MCP server 0.80.0, which this
+release pins.
 
 ### from 0.25
 
