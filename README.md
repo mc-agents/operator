@@ -491,14 +491,14 @@ its row to [`docs/compatibility.md`](docs/compatibility.md).
 ### from 0.27
 
 0.28 moves fabric bots to Minecraft 26.4 and again leaves azalea on 26.1.2, since azalea still has
-no release past it. bot-fabric 0.84.0 is built for 26.4 alone, so **a fabric `MinecraftBot` that
-still says `minecraftVersion: "26.3"` asks for `bot-fabric:0.84.0-mc26.3`, which does not exist**,
-and its pod sits in `ImagePullBackOff`. Set it to `"26.4"` in every fabric `MinecraftBot`, in a
-fabric pool's template, and in the claim names of asset PVCs filled for 26.3, which need filling
-again. An azalea bot needs no edit.
+no release past it. 0.28.0 and 0.28.1 never shipped, so 0.28.2 is the first. bot-fabric 0.84.0 is
+built for 26.4 alone, so **a fabric `MinecraftBot` that still says `minecraftVersion: "26.3"` asks
+for `bot-fabric:0.84.0-mc26.3`, which does not exist**, and its pod sits in `ImagePullBackOff`. Set
+it to `"26.4"` in every fabric `MinecraftBot`, in a fabric pool's template, and in the claim names
+of asset PVCs filled for 26.3, which need filling again. An azalea bot needs no edit.
 
 Fabric bots now need a 26.4 server; azalea bots still join a 26.1.2 one. Bots `join-server` starts
-without a version are given the one their kind is built for by MCP server 0.80.0, which this
+without a version are given the one their kind is built for by MCP server 0.80.1, which this
 release pins.
 
 ### from 0.25
