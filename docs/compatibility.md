@@ -22,6 +22,7 @@ longer share one.
 
 | operator | mcp-server | catalogue | bot-fabric | bot-azalea | mc-assets | Minecraft | release order |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.29.0 | 0.81.0 | 5.13.0 | 0.85.0 | 0.28.0 | 0.85.0 | fabric 26.4.1, azalea 26.1.2 | bot-fabric, then mcp-server, then the operator: a fabric bot without a version needs 0.81.0 to be asked for 26.4.1 |
 | 0.28.2 | 0.80.1 | 5.13.0 | 0.84.0 | 0.28.0 | 0.84.0 | fabric 26.4, azalea 26.1.2 | the bots and mcp-server, then the operator: a fabric bot without a version needs 0.80.1 to be asked for 26.4 |
 | 0.26.1 | 0.75.0 | 5.11.0 | 0.79.0 | 0.28.0 | 0.79.0 | fabric 26.3, azalea 26.1.2 | the bots and mcp-server, then the operator: a fabric bot without a version needs 0.75.0 to be asked for 26.3 |
 | 0.25.0 | 0.74.0 | 5.11.0 | 0.78.0 | 0.28.0 | 0.78.0 | 26.1.2 | bot-fabric first: render.distance under 5 needs its clamp |
